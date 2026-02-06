@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+<style>
+body { font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #ffc0cb; }
+.card { background: white; padding: 2rem; border-radius: 20px; text-align: center; }
+.buttons { position: relative; height: 120px; margin-top: 1.5rem; }
+button { font-size: 1.2rem; padding: 12px 24px; border: none; border-radius: 999px; cursor: pointer; }
+.yes { background: #ff4d6d; color: white; }
+.no { background: #ddd; position: absolute; }
+.message { font-size: 1.3rem; margin-top: 1rem; }
+</style>
+</head>
+<body>
+
+<div class="card">
+{% if answer == "yes" %}
+<h1>💖 YAY 💖</h1>
+<p class="message">You just made me the happiest person ever! Happy Valentine’s Day My Gelsey ❤️</p>
+{% else %}
+<h1>Will you be my Valentine? 💌</h1>
+<form method="POST">
+<div class="buttons">
+<button class="yes" name="answer" value="yes">Yes 💕</button>
+<button type="button" class="no" id="noButton">No 🙃</button>
+</div>
+</form>
+{% endif %}
+</div>
+
+<script>
+const noButton = document.getElementById("noButton");
+if (noButton) {
+  noButton.addEventListener("touchstart", moveButton);
+  noButton.addEventListener("mouseover", moveButton);
+  function moveButton() {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 100 - 50;
+    noButton.style.transform = `translate(${x}px, ${y}px)`;
+  }
+}
+</script>
+
+</body>
+</html>
